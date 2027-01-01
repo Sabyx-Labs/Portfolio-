@@ -14,9 +14,7 @@ function surface() {
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i),
       y = p.getY(i);
-    const depth =
-      0.54 * ease(-y, 0.15, 0.55) +
-      0.14 * ease(Math.abs(x), 0.42, 0.78) * ease(-y, -0.25, 0.28);
+    const depth = 0.54 * ease(-y, 0.23, 0.6);
     p.setXYZ(i, x * (1 - depth), y * (1 - depth), depth);
   }
   return geometry;
@@ -77,11 +75,11 @@ function World({ progress, onReady }: Props) {
     const zoom = 0.735 * walk;
     const sway = Math.sin(walk * Math.PI);
     camera.position.x =
-      scale * (0.133 * walk - 0.055 * sway + pointer.x * 0.007 * (1 - walk));
+      scale * (0 * walk - 0.055 * sway + pointer.x * 0.007 * (1 - walk));
     camera.position.y =
       scale *
       (Math.min(0.06, Math.max(0, (aspect - 1.6) * 0.26)) * (1 - walk) -
-        0.09 * walk +
+        0.19 * walk +
         0.006 * Math.sin(walk * 13) * sway +
         pointer.y * 0.005 * (1 - walk));
     camera.position.z = scale * (0.982 - zoom);

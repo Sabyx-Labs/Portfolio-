@@ -126,7 +126,7 @@ nav button:last-child:hover,
 }
 .intro {
   position: absolute;
-  top: 13.4%;
+  top: 10%;
   width: 100%;
   text-align: center;
   opacity: var(--intro, 1);
@@ -312,7 +312,7 @@ a {
 }
 @media (max-aspect-ratio: 1/1) {
   .intro {
-    top: 14%;
+    top: 10%;
   }
   h1 {
     font-size: min(14.8vw, 9.6svh);
@@ -371,7 +371,7 @@ a {
 }
 @media (max-height: 640px) and (orientation: portrait) {
   .intro {
-    top: 14%;
+    top: 10%;
   }
   h1 {
     font-size: min(14.5vw, 9svh);
