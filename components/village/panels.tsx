@@ -21,10 +21,9 @@ export default function Panels({
     <dialog
       aria-labelledby="heading"
       ref={dialog}
+      className="room"
+      style={{ backgroundImage: `url(${base}/room-${page.toLowerCase()}.svg)` }}
       onCancel={close}
-      onClick={(e) => {
-        if (e.target === dialog.current) close();
-      }}
     >
       <article>
         <header>
@@ -36,7 +35,7 @@ export default function Panels({
                 : "Contact"}
           </h2>
           <button aria-label="Close" onClick={close}>
-            <X />
+            <X /> <span>Back to studio</span>
           </button>
         </header>
         {page === "Work" ? (
@@ -60,10 +59,6 @@ export default function Panels({
           ))
         ) : (
           <section>
-            <img
-              src={base + (page === "About" ? "/studio.webp" : "/porch.webp")}
-              alt=""
-            />
             <h3 className="font-serif">{profile.name}</h3>
             <span className="location">
               <MapPin size={16} />
